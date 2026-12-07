@@ -3,7 +3,9 @@
 set -euo pipefail
 
 AVALANCHE_PATH="$(cd "$( dirname "${BASH_SOURCE[0]}" )"; cd .. && pwd )"
-"${AVALANCHE_PATH}"/scripts/run_tool.sh actionlint "${@}"
+# Not in tools/external: its golangci-lint needs a newer go.yaml.in/yaml/v4 than
+# actionlint builds with, so actionlint keeps its own module's dependencies.
+GOWORK=off go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 "${@}"
 
 echo "Checking use of scripts/* in GitHub Actions workflows..."
 SCRIPT_USAGE=
